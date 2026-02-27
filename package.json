@@ -1,0 +1,58 @@
+{
+  "name": "test-fail-alaram",
+  "displayName": "Test Fail Alarm",
+  "description": "Plays sound when a test fails",
+  "version": "0.0.1",
+  "publisher": "thenabinamallik",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Test Failed Alarm",
+      "properties": {
+        "terminalErrorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the error sound on terminal command failure."
+        },
+        "terminalErrorSound.soundFile": {
+          "type": "string",
+          "default": "error.mp3",
+          "description": "Filename of the sound clip inside the extension's 'sounds' folder."
+        },
+        "terminalErrorSound.volume": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume of the error sound (0.0 to 1.0). Note: volume control depends on the system audio player."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "terminalErrorSound.testSound",
+        "title": "Terminal Error Sound: Test Sound"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.7.3"
+  }
+}
